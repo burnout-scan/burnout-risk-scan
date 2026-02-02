@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Burnout Risk Scan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background:#f4f6f9;
+  margin:0;
+  padding:20px;
+}
+.container {
+  max-width:720px;
+  margin:auto;
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+}
+h1,h2 {
+  text-align:center;
+}
+.question {
+  margin:20px 0;
+}
+label {
+  display:block;
+  margin:6px 0;
+  cursor:pointer;
+}
+.buttons {
+  display:flex;
+  gap:10px;
+  margin-top:25px;
+}
+button {
+  padding:12px;
+  flex:1;
+  font-size:16px;
+  cursor:pointer;
+}
+.hidden {
+  display:none;
+}
+.section-tag {
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #777;
+  text-align: center;
+}
+
+.question {
+  padding: 15px;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+label input {
+  margin-right: 8px;
+}
+
+.progress {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.result-card {
+  padding: 20px;
+  border-radius: 10px;
+  background: #f4f6f9;
+  white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- PAGE 0 -->
+<div class="page" id="page0">
+  <h1>Burnout Risk Scan</h1>
+  <p style="text-align:center">
+    This short assessment helps you understand your current burnout risk level.<br>
+    It is not a diagnosis — it is a moment of awareness.
+  </p>
+  <button onclick="nextPage()">Start Assessment</button>
+</div>
+
+<!-- ENERGY -->
+<div class="page hidden">
+ <div class="progress">Step 1 of 5</div>
+<div class="section-tag">Energy</div>
+<h2>Energy & Mental Load</h2>
+
+  <div class="question">
+    <p>1. By the end of the day, do I feel mentally and emotionally drained?</p>
+    <label><input type="radio" name="q1" value="1"> Never</label>
+    <label><input type="radio" name="q1" value="2"> Rarely</label>
+    <label><input type="radio" name="q1" value="3"> Sometimes</label>
+    <label><input type="radio" name="q1" value="4"> Often</label>
+    <label><input type="radio" name="q1" value="5"> Always</label>
+  </div>
+
+  <div class="question">
+    <p>2. Do I feel reluctant or unmotivated when starting my workday?</p>
+    <label><input type="radio" name="q2" value="1"> Never</label>
+    <label><input type="radio" name="q2" value="2"> Rarely</label>
+    <label><input type="radio" name="q2" value="3"> Sometimes</label>
+    <label><input type="radio" name="q2" value="4"> Often</label>
+    <label><input type="radio" name="q2" value="5"> Always</label>
+  </div>
+
+  <div class="question">
+    <p>3. Do I find myself asking “Why am I here today?” at work?</p>
+    <label><input type="radio" name="q3" value="1"> Never</label>
+    <label><input type="radio" name="q3" value="2"> Rarely</label>
+    <label><input type="radio" name="q3" value="3"> Sometimes</label>
+    <label><input type="radio" name="q3" value="4"> Often</label>
+    <label><input type="radio" name="q3" value="5"> Always</label>
+  </div>
+
+  <div class="buttons">
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+</div>
+
+<!-- CONTROL -->
+<div class="page hidden">
+  <div class="progress">Step 2 of 5</div>
+<div class="section-tag">Control</div>
+<h2>Sense of Control & Workload</h2>
+
+  <div class="question">
+    <p>4. Do I feel in control of my workload?</p>
+    <label><input type="radio" name="q4" value="1"> Never</label>
+    <label><input type="radio" name="q4" value="2"> Rarely</label>
+    <label><input type="radio" name="q4" value="3"> Sometimes</label>
+    <label><input type="radio" name="q4" value="4"> Often</label>
+    <label><input type="radio" name="q4" value="5"> Always</label>
+  </div>
+
+  <div class="question">
+    <p>5. Do I spend most of the day feeling like I’m constantly catching up?</p>
+    <label><input type="radio" name="q5" value="1"> Never</label>
+    <label><input type="radio" name="q5" value="2"> Rarely</label>
+    <label><input type="radio" name="q5" value="3"> Sometimes</label>
+    <label><input type="radio" name="q5" value="4"> Often</label>
+    <label><input type="radio" name="q5" value="5"> Always</label>
+  </div>
+
+  <div class="question">
+    <p>6. Does it feel like work is controlling me, rather than the other way around?</p>
+    <label><input type="radio" name="q6" value="1"> Never</label>
+    <label><input type="radio" name="q6" value="2"> Rarely</label>
+    <label><input type="radio" name="q6" value="3"> Sometimes</label>
+    <label><input type="radio" name="q6" value="4"> Often</label>
+    <label><input type="radio" name="q6" value="5"> Always</label>
+  </div>
+
+  <div class="buttons">
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+</div>
+
+<!-- MEANING -->
+<div class="page hidden">
+  <div class="progress">Step 3 of 5</div>
+<div class="section-tag">Meaning</div>
+<h2>Meaning & Alignment</h2>
+
+  <div class="question">
+    <p>7. Does the work I do still feel meaningful to me?</p>
+    <label><input type="radio" name="q7" value="1"> Never</label>
+    <label><input type="radio" name="q7" value="2"> Rarely</label>
+    <label><input type="radio" name="q7" value="3"> Sometimes</label>
+    <label><input type="radio" name="q7" value="4"> Often</label>
+    <label><input type="radio" name="q7" value="5"> Always</label>
+  </div>
+
+  <div class="question">
+    <p>8. Have I recently been asking myself “Why am I doing this?”</p>
+    <label><input type="radio" name="q8" value="1"> Never</label>
+    <label><input type="radio" name="q8" value="2"> Rarely</label>
+    <label><input type="radio" name="q8" value="3"> Sometimes</label>
+    <label><input type="radio" name="q8" value="4"> Often</label>
+    <label><input type="radio" name="q8" value="5"> Always</label>
+  </div>
+
+  <div class="question">
+    <p>9. Do my personal values align with the work I’m doing?</p>
+    <label><input type="radio" name="q9" value="1"> Never</label>
+    <label><input type="radio" name="q9" value="2"> Rarely</label>
+    <label><input type="radio" name="q9" value="3"> Sometimes</label>
+    <label><input type="radio" name="q9" value="4"> Often</label>
+    <label><input type="radio" name="q9" value="5"> Always</label>
+  </div>
+
+  <div class="buttons">
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+</div>
+
+<!-- RECOVERY -->
+<div class="page hidden">
+  <div class="progress">Step 4 of 5</div>
+<div class="section-tag">Recovery</div>
+<h2>Recovery & Disconnection</h2>
+
+  <div class="question">
+    <p>10. Outside of work, am I able to mentally disconnect?</p>
+    <label><input type="radio" name="q10" value="1"> Never</label>
+    <label><input type="radio" name="q10" value="2"> Rarely</label>
+    <label><input type="radio" name="q10" value="3"> Sometimes</label>
+    <label><input type="radio" name="q10" value="4"> Often</label>
+    <label><input type="radio" name="q10" value="5"> Always</label>
+  </div>
+
+  <div class="question">
+    <p>11. Do weekends or time off actually help me recover?</p>
+    <label><input type="radio" name="q11" value="1"> Never</label>
+    <label><input type="radio" name="q11" value="2"> Rarely</label>
+    <label><input type="radio" name="q11" value="3"> Sometimes</label>
+    <label><input type="radio" name="q11" value="4"> Often</label>
+    <label><input type="radio" name="q11" value="5"> Always</label>
+  </div>
+
+  <div class="question">
+    <p>12. Even after rest or vacation, do I feel exhausted again quickly?</p>
+    <label><input type="radio" name="q12" value="1"> Never</label>
+    <label><input type="radio" name="q12" value="2"> Rarely</label>
+    <label><input type="radio" name="q12" value="3"> Sometimes</label>
+    <label><input type="radio" name="q12" value="4"> Often</label>
+    <label><input type="radio" name="q12" value="5"> Always</label>
+  </div>
+
+  <div class="buttons">
+    <button onclick="prevPage()">Back</button>
+    <button onclick="showResult()">See Result</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="page hidden" id="resultPage">
+  <div class="progress">Step 5 of 5</div>
+<h2>Your Burnout Risk Overview</h2>
+  <p id="resultText"></p>
+<p id="completionCount" style="text-align:center; font-size:13px; color:#777; margin-top:15px;"></p>
+</div>
+
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+
+function nextPage() {
+  pages[currentPage].classList.add("hidden");
+  currentPage++;
+  pages[currentPage].classList.remove("hidden");
+}
+
+function prevPage() {
+  pages[currentPage].classList.add("hidden");
+  currentPage--;
+  pages[currentPage].classList.remove("hidden");
+}
+
+function showResult() {
+  let total = 0;
+
+  for (let i = 1; i <= 12; i++) {
+    let q = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!q) {
+      alert("Please answer all questions.");
+      return;
+    }
+    total += parseInt(q.value);
+  }
+
+  let msg = "";
+
+  if (total <= 24) {
+    msg = `🟢 LOW BURNOUT RISK
+
+Your results suggest a low burnout risk at the moment.
+Your energy, sense of control, and recovery capacity appear balanced.
+
+The main risk at this stage is complacency — burnout rarely arrives suddenly.
+
+This scan is not a diagnosis. It’s an early warning.`;
+  } else if (total <= 42) {
+    msg = `🟡 MEDIUM BURNOUT RISK
+
+Your responses indicate early burnout signals.
+You’re likely functioning well, but at a hidden cost.
+
+This stage is critical — small adjustments now can prevent serious exhaustion later.
+
+This scan is not a diagnosis. It’s an early warning.`;
+  } else {
+    msg = `🔴 HIGH BURNOUT RISK
+
+Your score indicates a high risk of burnout.
+This does not mean failure — it means your system is overloaded.
+
+Ignoring this stage often leads to sudden disengagement or health issues.
+
+This scan is not a diagnosis. It’s an early warning.`;
+  }
+
+  pages[currentPage].classList.add("hidden");
+  document.getElementById("resultPage").classList.remove("hidden");
+  document.getElementById("resultText").innerText =
+    `Total score: ${total}\n\n${msg}`;
+
+  updateCompletionCounter();
+}
+
+function updateCompletionCounter() {
+  let count = localStorage.getItem("burnoutTestCount");
+  if (!count) count = 0;
+
+  count = parseInt(count) + 1;
+  localStorage.setItem("burnoutTestCount", count);
+
+  const el = document.getElementById("completionCount");
+  if (el) {
+    el.innerText = `This test has been completed ${count} times.`;
+  }
+}
+</script>
